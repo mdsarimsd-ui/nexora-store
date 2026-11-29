@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Digital Store — instant digital kits for Indian small businesses</title>
+<meta name="description" content="Ready-made Instagram kits and digital templates for salons, cafés, cake shops and coaching classes. Pay by UPI, download instantly.">
+<meta property="og:title" content="Nexora Digital Store">
+<meta property="og:description" content="The Salon Instagram Starter Pack: 8 editable Instagram templates, ready-to-post images and a how-to guide. ₹249.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:#05060d; color:#eaf0ff; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---- aurora background ---- */
+  .aurora { position:fixed; inset:0; z-index:-2; overflow:hidden; }
+  .blob { position:absolute; border-radius:50%; filter:blur(90px); opacity:.5; will-change:transform; }
+  .b1 { width:52vw; height:52vw; background:radial-gradient(circle,#5b3df0 0%,transparent 70%); top:-18vw; left:-12vw; animation:drift1 26s ease-in-out infinite alternate; }
+  .b2 { width:46vw; height:46vw; background:radial-gradient(circle,#0a7bd4 0%,transparent 70%); top:24vh; right:-14vw; animation:drift2 31s ease-in-out infinite alternate; }
+  .b3 { width:38vw; height:38vw; background:radial-gradient(circle,#b435d6 0%,transparent 70%); bottom:-14vw; left:22vw; animation:drift3 24s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform:translate(9vw,7vh) scale(1.15);} }
+  @keyframes drift2 { to { transform:translate(-8vw,-6vh) scale(1.2);} }
+  @keyframes drift3 { to { transform:translate(-6vw,-8vh) scale(1.1);} }
+  .grain { position:fixed; inset:0; z-index:-1; opacity:.05; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E"); }
+
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+
+  /* ---- header ---- */
+  header { position:sticky; top:0; z-index:50; padding:14px 0; }
+  .nav { display:flex; align-items:center; justify-content:space-between;
+    background:rgba(14,17,34,.55); border:1px solid rgba(255,255,255,.09); border-radius:18px;
+    padding:12px 20px; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:.3px; }
+  .brand .dot { width:30px; height:30px; border-radius:10px; display:grid; place-items:center; font-size:15px;
+    background:linear-gradient(135deg,#6a4dff,#0a7bd4); box-shadow:0 4px 18px rgba(106,77,255,.45); }
+  .ig { display:inline-block; padding:9px 16px; border-radius:12px; font-size:13.5px; font-weight:600; text-decoration:none; color:#eaf0ff;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); transition:.25s; }
+  .ig:hover { background:rgba(255,255,255,.16); transform:translateY(-1px); }
+
+  /* ---- hero ---- */
+  .hero { text-align:center; padding:64px 0 34px; }
+  .pill { display:inline-block; font-size:12.5px; letter-spacing:.4px; font-weight:600; color:#c9d4ff;
+    background:rgba(122,92,255,.14); border:1px solid rgba(122,92,255,.35); border-radius:999px; padding:7px 16px; margin-bottom:20px; }
+  h1 { font-size:clamp(30px,5.4vw,52px); line-height:1.12; font-weight:800; letter-spacing:-.5px; }
+  .shimmer { background:linear-gradient(110deg,#cdd6ff 20%,#8ea2ff 38%,#e6d5ff 50%,#8ea2ff 62%,#cdd6ff 80%);
+    background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 4.5s linear infinite; }
+  @keyframes shine { to { background-position:-220% 0; } }
+  .sub { margin:18px auto 0; max-width:620px; color:#a8b3d8; font-size:16.5px; line-height:1.65; }
+
+  /* ---- glass card ---- */
+  .card { background:rgba(17,21,44,.55); border:1px solid rgba(255,255,255,.1); border-radius:26px;
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    box-shadow:0 20px 60px rgba(2,4,18,.55); }
+  .featured { display:grid; grid-template-columns:1fr 1.05fr; gap:34px; padding:30px; margin-top:44px; align-items:center; }
+  @media(max-width:860px){ .featured { grid-template-columns:1fr; } }
+  .shot { position:relative; border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 14px 44px rgba(0,0,0,.5); }
+  .shot img { display:block; width:100%; height:auto; }
+  .tag { position:absolute; top:14px; left:14px; font-size:11.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase;
+    background:linear-gradient(135deg,#7a5cff,#0a7bd4); padding:6px 12px; border-radius:999px; box-shadow:0 6px 20px rgba(90,70,255,.5); }
+  .pname { font-size:26px; font-weight:800; letter-spacing:-.3px; margin-bottom:6px; }
+  .price { display:flex; align-items:baseline; gap:10px; margin:14px 0 4px; }
+  .price .now { font-size:34px; font-weight:800; background:linear-gradient(120deg,#9db1ff,#d9b8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .feat { list-style:none; margin:16px 0 24px; display:grid; gap:9px; }
+  .feat li { display:flex; gap:10px; align-items:flex-start; color:#c4cdea; font-size:15px; line-height:1.5; }
+  .feat .tick { flex:0 0 20px; height:20px; margin-top:1px; border-radius:6px; display:grid; place-items:center; font-size:11px;
+    background:linear-gradient(135deg,rgba(122,92,255,.35),rgba(10,123,212,.35)); border:1px solid rgba(160,150,255,.3); }
+
+  /* ---- buttons ---- */
+  .btnrow { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    padding:15px 26px; border-radius:14px; font-size:15.5px; font-weight:700; text-decoration:none; cursor:pointer; border:none;
+    transition:transform .22s, box-shadow .22s; font-family:inherit; }
+  .btn::after { content:""; position:absolute; top:0; left:-80%; width:60%; height:100%; transform:skewX(-22deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent); transition:left .6s; }
+  .btn:hover::after { left:130%; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:scale(.97); }
+  .primary { color:#fff; background:linear-gradient(135deg,#6a4dff,#0a7bd4); box-shadow:0 10px 34px rgba(90,80,255,.45); }
+  .ghost { color:#eaf0ff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); }
+  .ghost:hover { background:rgba(255,255,255,.13); }
+
+  /* ---- previews ---- */
+  section { padding:56px 0 8px; }
+  h2 { font-size:clamp(22px,3.4vw,32px); font-weight:800; letter-spacing:-.3px; text-align:center; }
+  .lead2 { text-align:center; color:#a8b3d8; margin:10px auto 30px; max-width:560px; font-size:15px; line-height:1.6; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media(max-width:860px){ .grid4 { grid-template-columns:repeat(2,1fr); } }
+  .prev { border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.1); position:relative;
+    transition:transform .3s, box-shadow .3s; }
+  .prev:hover { transform:translateY(-4px) scale(1.02); box-shadow:0 16px 44px rgba(80,60,220,.35); }
+  .prev img { display:block; width:100%; height:auto; }
+  .prev .wm { position:absolute; bottom:10px; right:10px; font-size:10.5px; font-weight:700; letter-spacing:.5px;
+    color:rgba(255,255,255,.85); background:rgba(8,10,26,.65); border:1px solid rgba(255,255,255,.2); padding:4px 9px; border-radius:999px; backdrop-filter:blur(6px); }
+  .note { text-align:center; color:#7f8ab0; font-size:13px; margin-top:16px; }
+
+  /* ---- steps ---- */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media(max-width:860px){ .steps { grid-template-columns:1fr; } }
+  .step { padding:24px; }
+  .step .n { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; font-weight:800; font-size:15px;
+    background:linear-gradient(135deg,#6a4dff,#0a7bd4); margin-bottom:14px; box-shadow:0 8px 22px rgba(90,80,255,.4); }
+  .step h3 { font-size:16.5px; margin-bottom:7px; }
+  .step p { color:#a8b3d8; font-size:14px; line-height:1.6; }
+
+  /* ---- qr ---- */
+  .paybox { display:none; margin-top:18px; padding:22px; text-align:center; }
+  .paybox.open { display:block; }
+  .paybox img { width:170px; height:170px; border-radius:14px; background:#fff; padding:10px; }
+  .paybox .upi { margin-top:10px; font-size:13.5px; color:#a8b3d8; letter-spacing:.2px; word-break:break-all; }
+  .paybox .amt { font-size:15px; font-weight:700; color:#d9b8ff; margin-bottom:12px; }
+
+  /* ---- coming soon ---- */
+  .soon { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media(max-width:860px){ .soon { grid-template-columns:1fr; } }
+  .soon .card { padding:22px; text-align:center; opacity:.85; }
+  .soon .emoji { font-size:30px; margin-bottom:10px; }
+  .soon h3 { font-size:16px; margin-bottom:6px; }
+  .soon p { color:#8f9ac2; font-size:13.5px; line-height:1.55; }
+  .badge { display:inline-block; margin-top:12px; font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase;
+    color:#c9d4ff; background:rgba(122,92,255,.15); border:1px solid rgba(122,92,255,.35); padding:5px 12px; border-radius:999px; }
+
+  /* ---- reveal ---- */
+  .rv { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .rv.in { opacity:1; transform:none; }
+
+  footer { margin:70px 0 34px; text-align:center; color:#6f7aa4; font-size:13.5px; line-height:1.9; }
+  footer a { color:#9db1ff; text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+
+  /* toast for copy */
+  .toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none;
+    background:rgba(20,24,50,.92); border:1px solid rgba(255,255,255,.16); padding:10px 20px; border-radius:12px;
+    font-size:13.5px; z-index:99; transition:.3s; backdrop-filter:blur(10px); }
+  .toast.show { opacity:1; transform:translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div>
+
+<header class="wrap">
+  <div class="nav">
+    <div class="brand"><span class="dot">🛍️</span> Nexora Digital Store</div>
+    <a class="ig" href="https://www.instagram.com/nexoraassistant.ai" target="_blank" rel="noopener">@nexoraassistant.ai</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill rv">INSTANT DIGITAL KITS · MADE FOR INDIAN SMALL BUSINESSES</span>
+    <h1 class="rv">Kits that make a <span class="shimmer">small business look big</span> online.</h1>
+    <p class="sub rv">Ready-to-post templates for salons, cafés, cake shops and coaching classes. Pay by UPI, get the files in your email — no design skills, no subscriptions, nothing to install.</p>
+  </div>
+
+  <div class="card featured rv" id="salon">
+    <div class="shot">
+      <span class="tag">Best seller</span>
+      <img src="assets/hero.jpg" alt="Salon Instagram Starter Pack cover" loading="lazy">
+    </div>
+    <div>
+      <div class="pname">Salon Instagram Starter Pack</div>
+      <div class="lead2" style="text-align:left; margin:0;">Everything a salon needs to look premium on Instagram from day one.</div>
+      <div class="price"><span class="now">₹249</span><span style="color:#7f8ab0; font-size:14px;">one-time · yours forever</span></div>
+      <ul class="feat">
+        <li><span class="tick">✓</span>8 fully editable Instagram post templates</li>
+        <li><span class="tick">✓</span>Ready-to-post images, sized for feed &amp; stories</li>
+        <li><span class="tick">✓</span>Editable PowerPoint file — change name, prices, photos</li>
+        <li><span class="tick">✓</span>Simple how-to guide for phone-only editing</li>
+        <li><span class="tick">✓</span>Works with free apps — no Canva Pro needed</li>
+      </ul>
+      <div class="btnrow">
+        <a class="btn primary" href="https://rzp.io/rzp/J5iVhcj" target="_blank" rel="noopener">Buy now · ₹249</a>
+        <button class="btn ghost" onclick="toggleQr()">Pay via UPI app</button>
+      </div>
+      <div class="card paybox" id="paybox">
+        <div class="amt">₹249 · Sarim Sd</div>
+        <img src="assets/upi-qr.png" alt="UPI QR code for ₹249">
+        <div class="upi">Scan with GPay, PhonePe, Paytm or any UPI app<br><span id="upi-id" style="cursor:pointer; text-decoration:underline;" onclick="copyUpi()" title="Tap to copy">9112270039@fam</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="rv">A peek inside the pack</h2>
+    <p class="lead2 rv">Four of the eight templates, shown watermarked. The files you receive are clean, editable and ready to post.</p>
+    <div class="grid4 rv">
+      <div class="prev"><img src="assets/prev1.jpg" alt="Template preview 1" loading="lazy"><span class="wm">PREVIEW</span></div>
+      <div class="prev"><img src="assets/prev2.jpg" alt="Template preview 2" loading="lazy"><span class="wm">PREVIEW</span></div>
+      <div class="prev"><img src="assets/prev3.jpg" alt="Template preview 3" loading="lazy"><span class="wm">PREVIEW</span></div>
+      <div class="prev"><img src="assets/prev4.jpg" alt="Template preview 4" loading="lazy"><span class="wm">PREVIEW</span></div>
+    </div>
+    <p class="note rv">8 templates inside — 4 shown here. Your downloads never carry the watermark.</p>
+  </section>
+
+  <section>
+    <h2 class="rv">How it works</h2>
+    <p class="lead2 rv">From payment to files, usually within the hour.</p>
+    <div class="steps">
+      <div class="card step rv"><div class="n">1</div><h3>Pay</h3><p>Tap Buy now to pay by card, UPI, wallet or netbanking through Razorpay — or scan the UPI QR above.</p></div>
+      <div class="card step rv"><div class="n">2</div><h3>We verify</h3><p>Your payment is checked and your download link is prepared. Payment confirmation is verified on our side.</p></div>
+      <div class="card step rv"><div class="n">3</div><h3>Get your files</h3><p>The complete pack lands in your email as a zip — templates, images and the how-to guide.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="rv">More packs are coming</h2>
+    <p class="lead2 rv">Built the same way: edit on your phone, post the same day.</p>
+    <div class="soon">
+      <div class="card rv"><div class="emoji">☕</div><h3>Café Social Pack</h3><p>Menu highlights, offers and cosy aesthetic posts for cafés and coffee shops.</p><span class="badge">Coming soon</span></div>
+      <div class="card rv"><div class="emoji">🎂</div><h3>Cake Shop Pack</h3><p>Custom-order announcements, flavour menus and celebration posts for bakeries.</p><span class="badge">Coming soon</span></div>
+      <div class="card rv"><div class="emoji">📚</div><h3>Coaching Class Pack</h3><p>Admission opens, result highlights and timetable posts for tuition centres.</p><span class="badge">Coming soon</span></div>
+    </div>
+  </section>
+
+  <footer>
+    Questions? DM <a href="https://www.instagram.com/nexoraassistant.ai" target="_blank" rel="noopener">@nexoraassistant.ai</a> on Instagram<br>
+    Instant digital delivery · Payments by Razorpay · UPI accepted · By Nexora
+  </footer>
+</main>
+
+<div class="toast" id="toast">UPI ID copied</div>
+
+<script>
+  // scroll reveal with safety net
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')), 3500);
+
+  function toggleQr() {
+    const b = document.getElementById('paybox');
+    b.classList.toggle('open');
+    if (b.classList.contains('open')) b.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+  function copyUpi() {
+    navigator.clipboard.writeText('9112270039@fam').then(() => {
+      const t = document.getElementById('toast');
+      t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600);
+    });
+  }
+</script>
+</body>
+</html>
